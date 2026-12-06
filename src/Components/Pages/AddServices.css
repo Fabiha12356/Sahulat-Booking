@@ -1,0 +1,74 @@
+
+.add-service-container {
+  width: 100%;
+  padding: 25px 0;
+}
+
+.add-service-card {
+  max-width: 600px;
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.06);
+}
+
+.add-service-card h2 {
+  color: #263746;
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+
+.form-description {
+  color: #89939d;
+  margin-bottom: 25px;
+  font-size: 14px;
+}
+
+.service-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-bottom: 20px;
+}
+
+.service-field label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #263746;
+}
+
+.service-field input,
+.service-field textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  font-family: Arial, sans-serif;
+}
+
+.service-field textarea {
+  resize: vertical;
+}
+
+.service-field input:focus,
+.service-field textarea:focus {
+  border-color: #16a085;
+}
+
+.service-submit-btn {
+  width: 100%;
+  padding: 14px;
+  background: #16a085;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.service-submit-btn:hover {
+  background: #12816c;
+}
