@@ -1,0 +1,54 @@
+
+.provider-dashboard {
+  font-family: Arial, sans-serif;
+}
+
+.provider-nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px;
+  border-radius: 9px;
+  color: #64748b;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  transition: 0.3s;
+}
+
+.provider-nav:hover,
+.provider-nav.active {
+  background: #e6f7f1;
+  color: #0f766e;
+}
+
+.provider-stat {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 3px 12px #00000008;
+}
+
+.provider-stat p {
+  color: #64748b;
+  font-size: 14px;
+  margin-top: 15px;
+}
+
+.provider-stat h2 {
+  color: #142d4e;
+  font-size: 26px;
+  font-weight: 800;
+  margin-top: 5px;
+}
+
+.stat-icon {
+  width: 43px;
+  height: 43px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 11px;
+  font-size: 19px;
+}

@@ -1,0 +1,69 @@
+
+.sahulat-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom: 1px solid #e2e8f0;
+  box-shadow: 0 4px 20px rgba(20, 45, 78, 0.05);
+}
+
+.logo-icon {
+  width: 46px;
+  height: 46px;
+  background: linear-gradient(135deg, #142d4e, #14b8a6);
+  box-shadow: 0 5px 12px rgba(20, 45, 78, 0.18);
+  transition: 0.3s ease;
+}
+
+.logo-icon:hover {
+  transform: rotate(-8deg) scale(1.06);
+}
+
+.nav-link {
+  color: #64748b;
+  font-size: 14px;
+  font-weight: 600;
+  transition: 0.3s ease;
+}
+
+.nav-link:hover,
+.active-link {
+  color: #0d9488;
+}
+
+.login-btn {
+  color: #142d4e;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 11px 18px;
+  border-radius: 9px;
+  transition: 0.3s ease;
+}
+
+.login-btn:hover {
+  background: #f0fdfa;
+  color: #0d9488;
+}
+
+.signup-btn {
+  background: #142d4e;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 700;
+  transition: all 0.3s ease;
+}
+
+.signup-btn:hover {
+  background: #0d9488;
+  transform: translateY(-2px);
+  box-shadow: 0 7px 16px rgba(13, 148, 136, 0.2);
+}
+
+@media (max-width: 640px) {
+  .signup-btn {
+    padding: 10px 13px;
+    font-size: 12px;
+  }
+}

@@ -1,0 +1,59 @@
+
+.customer-dashboard {
+  font-family: Arial, sans-serif;
+}
+
+.customer-nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px;
+  border-radius: 9px;
+  color: #64748b;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  transition: 0.3s;
+}
+
+.customer-nav:hover,
+.customer-nav.active {
+  background: #e6f7f1;
+  color: #0f766e;
+}
+
+.service-card {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 13px;
+  padding: 25px 12px;
+  text-align: center;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.service-card:hover {
+  transform: translateY(-5px);
+  border-color: #0f766e;
+  box-shadow: 0 7px 18px #0f766e18;
+}
+
+.service-card i {
+  font-size: 27px;
+  color: #0f766e;
+  margin-bottom: 12px;
+}
+
+.service-card h3 {
+  color: #142d4e;
+  font-weight: 700;
+}
+
+.booking-status {
+  background: #ccfbf1;
+  color: #0f766e;
+  padding: 7px 15px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+}
