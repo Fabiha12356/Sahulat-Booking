@@ -1,0 +1,76 @@
+
+.admin-dashboard {
+  font-family: Arial, sans-serif;
+}
+
+.admin-sidebar {
+  min-height: 100vh;
+}
+
+.admin-menu {
+  padding: 13px 15px;
+  border-radius: 10px;
+  color: #cbd5e1;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.admin-menu:hover,
+.active-menu {
+  background: #0f766e;
+  color: white;
+}
+
+.admin-stat-card {
+  background: white;
+  padding: 22px;
+  border-radius: 16px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+  transition: 0.3s;
+}
+
+.admin-stat-card:hover,
+.admin-service-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.admin-service-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 20px;
+  transition: 0.3s;
+}
+
+.admin-approve,
+.admin-reject {
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.admin-approve {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.admin-reject {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.admin-approve:hover {
+  background: #bbf7d0;
+}
+
+.admin-reject:hover {
+  background: #fecaca;
+}
+
+@media (max-width: 640px) {
+  .admin-dashboard table {
+    font-size: 13px;
+  }
+}

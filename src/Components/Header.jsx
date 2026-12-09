@@ -7,6 +7,7 @@ import { supabase } from '../SupabaseClient';
 import Providerdashboard from './Providerdashboard';
 import Customerdashboard from './Customerdashboard';
 import AddService from './AddService';
+import Admindashboard from './Pages/Admindashboard';
 
 
 const Header = () => {
@@ -79,6 +80,7 @@ nav("/")
   <Route path='/providerdashboard' element={<Providerdashboard/>}/>
   <Route path='/customerdashboard' element={<Customerdashboard/>}/>
   <Route path='/AddService' element={<AddService/>}/>
+  <Route path='/admindashboard' element={<Admindashboard/>}/>
 </Routes>
 
 

@@ -134,7 +134,8 @@ const { data: profile, error: profileError } = await supabase
 if (profileError) {
   console.log(profileError);
   return;
-}else{
+}
+else{
   console.log("User Profile:", profile);
 }
 
@@ -144,11 +145,13 @@ if (profile.AccountType === "customer") {
   console.log("Customer Account");
   nav('/customerdashboard')
 }
+else if (profile.AccountType === "admin") {
+  nav("/admindashboard")
+}
 else if (profile.AccountType === "provider") {
   console.log("Provider Account");
   nav("/providerdashboard")
 }
-
 }catch(error){
     console.log(error)
 }

@@ -4,13 +4,13 @@ import { supabase } from '../SupabaseClient'
 import { useNavigate } from 'react-router-dom'
 
 const AddService = () => {
+ const nav = useNavigate()
+
 
 const addservicesform = async(e)=>{
       e.preventDefault()
-    const nav = useNavigate()
-  
     console.log("Addservicesform")
-         let userData = new FormData(e.target)
+   let userData = new FormData(e.target)
    let userInfo = Object.fromEntries(userData)
    console.log(userInfo);
 

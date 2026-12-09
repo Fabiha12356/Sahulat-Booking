@@ -28,7 +28,7 @@ console.log(user.id)
   .from("provider_services")
   .select("*")
   .eq("users-id", user.id);
-
+console.log(data)
   setService(data)
 
    if(geterror){
@@ -39,7 +39,7 @@ console.log(user.id)
         }
         getProviderServices()
  
-    })
+    },[])
    
 
 
@@ -326,16 +326,16 @@ console.log(user.id)
 
             <div>
               <h3 className="font-bold text-[#142d4e]">
-                Account Approval
+              Service Approval
               </h3>
               <p className="text-sm text-slate-500">
-                Your provider account is waiting for admin approval.
+             Your submitted services are reviewed by the admin.
               </p>
             </div>
           </div>
 
           <span className="bg-amber-100 text-amber-700 px-4 py-2 rounded-full text-xs font-bold">
-            Pending Approval
+            Check Individual Status
           </span>
 
         </section>
@@ -397,22 +397,104 @@ console.log(user.id)
           </div>
 
           {/* Services Cards */}
-<div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+{/* Services Cards */}
+<div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
 
-  {service.map((item) => (
-    <div key={item.id} className="bg-white p-5 rounded-xl shadow-sm">
+  {/* {service.map((item) => (
+    <div
+      key={item.id}
+      className="bg-white p-6 rounded-2xl border border-emerald-100 shadow-sm hover:shadow-lg hover:-translate-y-1 transition duration-300"
+    >
 
-      <h3 className="font-bold text-[#142d4e]">
+      <div className="flex items-center justify-between mb-5">
+
+        <div className="w-12 h-12 rounded-xl bg-emerald-50 text-[#0f766e] flex items-center justify-center text-xl">
+          <i className="fa-solid fa-briefcase"></i>
+        </div>
+
+        <span className="text-xs font-bold bg-emerald-50 text-[#0f766e] px-3 py-2 rounded-full">
+          My Service
+        </span>
+
+      </div>
+
+      <h3 className="text-lg font-extrabold text-[#142d4e]">
         {item.category}
       </h3>
 
+      <div className="border-t border-slate-100 mt-5 pt-4">
+        <p className="text-xs text-slate-400 font-semibold">
+          STARTING FROM
+        </p>
 
-      <p className="text-[#0f766e] font-semibold mt-2">
-        Starting from Rs. {item.min_price}
-      </p>
+        <h4 className="text-lg font-extrabold text-[#0f766e] mt-1">
+          Rs. {item["min-prise"]}
+        </h4>
+
+        <p>{item.description}</p>
+      </div>
 
     </div>
-  ))}
+  ))} */}
+
+{service.map((item) => {
+  const status = (item.status || "pending").toLowerCase();
+
+  return (
+    <div
+      key={item.id}
+      className="bg-white p-6 rounded-2xl border border-emerald-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300"
+    >
+      {/* Top section */}
+      <div className="flex items-center justify-between mb-5">
+        <div className="w-12 h-12 rounded-xl bg-emerald-50 text-[#0f766e] flex items-center justify-center text-xl">
+          <i className="fa-solid fa-briefcase"></i>
+        </div>
+
+        <span
+          className={`text-xs font-bold px-3 py-2 rounded-full ${
+            status === "approved"
+              ? "bg-emerald-100 text-emerald-700"
+              : status === "rejected"
+              ? "bg-red-100 text-red-700"
+              : "bg-amber-100 text-amber-700"
+          }`}
+        >
+          {status.charAt(0).toUpperCase() + status.slice(1)}
+        </span>
+      </div>
+
+      {/* Service details */}
+      <h3 className="text-xl font-extrabold text-[#142d4e]">
+        {item.category}
+      </h3>
+
+      <p className="text-sm text-slate-500 mt-2 min-h-12">
+        {item.description}
+      </p>
+
+      <div className="border-t border-slate-100 mt-5 pt-4">
+        <p className="text-xs text-slate-400 font-semibold">
+          PRICE RANGE
+        </p>
+
+        <h4 className="text-lg font-extrabold text-[#0f766e] mt-1">
+          Rs. {item["min-prise"]} - Rs. {item["max-prise"]}
+        </h4>
+      </div>
+
+      {/* Status message */}
+      <div className="mt-5 p-3 rounded-xl bg-slate-50 text-sm text-slate-600">
+        {status === "approved"
+          ? "Your service is approved and ready for customers."
+          : status === "rejected"
+          ? "Your service was rejected by the admin."
+          : "Your service is waiting for admin review."}
+      </div>
+    </div>
+  );
+})}
+
 
 </div>
 
