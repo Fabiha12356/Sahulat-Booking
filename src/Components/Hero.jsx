@@ -1,9 +1,10 @@
 import React from 'react'
-import { Link } from 'react-router-dom'
+import { Link ,useNavigate} from 'react-router-dom'
 import { supabase } from '../SupabaseClient'
 import "./Hero.css"
 
 const Hero = ({condition}) => {
+    const nav = useNavigate()
 
     const signForm = async(e)=>{
       try{
@@ -65,8 +66,12 @@ if(error){
 });
 if(userInfo.accounttype === "customer"){
 console.log("customer")
+nav('/customerdashboard')
 }else{
 console.log("provider")
+nav("/providerdashboard",{
+    state : {condition : true}
+})
 }
 }
 
@@ -133,11 +138,15 @@ if (profileError) {
   console.log("User Profile:", profile);
 }
 
+
+
 if (profile.AccountType === "customer") {
   console.log("Customer Account");
+  nav('/customerdashboard')
 }
 else if (profile.AccountType === "provider") {
   console.log("Provider Account");
+  nav("/providerdashboard")
 }
 
 }catch(error){

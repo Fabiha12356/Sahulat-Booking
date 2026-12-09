@@ -1,0 +1,32 @@
+
+.add-service-page {
+  font-family: Arial, sans-serif;
+}
+
+.service-label {
+  display: block;
+  color: #142d4e;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 9px;
+}
+
+.service-input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+  outline: none;
+  color: #334155;
+  background: white;
+  transition: 0.3s;
+}
+
+.service-input:focus {
+  border-color: #0f766e;
+  box-shadow: 0 0 0 3px #0f766e18;
+}
+
+.service-input::placeholder {
+  color: #94a3b8;
+}

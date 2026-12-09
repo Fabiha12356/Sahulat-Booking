@@ -4,6 +4,9 @@ import "./Header.css"
 import { Link,Route,Routes,useNavigate } from "react-router-dom";
 import Hero from './Hero';
 import { supabase } from '../SupabaseClient';
+import Providerdashboard from './Providerdashboard';
+import Customerdashboard from './Customerdashboard';
+import AddService from './AddService';
 
 
 const Header = () => {
@@ -73,6 +76,9 @@ nav("/")
 <Routes>
   <Route path='/' element={<Hero condition={false}/>}/>
   <Route path='/login' element={<Hero condition={true}/>}/>
+  <Route path='/providerdashboard' element={<Providerdashboard/>}/>
+  <Route path='/customerdashboard' element={<Customerdashboard/>}/>
+  <Route path='/AddService' element={<AddService/>}/>
 </Routes>
 
 
