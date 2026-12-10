@@ -1,6 +1,31 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import "./Customerdashboard.css"
+
+import { supabase } from '../SupabaseClient';
+
+
 const Customerdashboard = () => {
+let [approvserv , setApproveServ] = useState([])
+
+useEffect(()=>{
+  async function getApproveServ(params) {
+   try{
+       const { data, error } = await supabase
+  .from("provider_services")
+  .select("*")
+  .eq("status", "approved");
+console.log(data)
+  setApproveServ(data)
+  if(error){
+  console.log(error)
+}
+   }catch(error){
+    console.log(error)
+   }
+  }
+  getApproveServ()
+},[])
+
   return (
     <div className="customer-dashboard min-h-screen bg-[#f0fdf8] flex">
 
