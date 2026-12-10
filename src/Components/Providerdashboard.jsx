@@ -37,7 +37,29 @@ console.log(data)
         console.log(data)
     }
         }
-        getProviderServices()
+         // First time services fetch
+  getProviderServices();
+
+  // Realtime subscription
+  const channel = supabase
+    .channel("provider-services-changes")
+    .on(
+      "postgres_changes",
+      {
+        event: "*",
+        schema: "public",
+        table: "provider_services"
+      },
+      () => {
+        getProviderServices();
+      }
+    )
+    .subscribe();
+
+  // Cleanup
+  return () => {
+    supabase.removeChannel(channel);
+  };
  
     },[])
    

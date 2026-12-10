@@ -27,9 +27,31 @@ const Admindashboard = () => {
 
     setProviderServ(data);
 
-
-
   }getServices();
+
+
+// Realtime subscription
+  const channel = supabase
+    .channel("provider-services-changes")
+    .on(
+      "postgres_changes",
+      {
+        event: "*",
+        schema: "public",
+        table: "provider_services"
+      },
+      () => {
+        getServices();
+      }
+    )
+    .subscribe();
+
+  // Cleanup
+  return () => {
+    supabase.removeChannel(channel);
+  };
+
+
  }catch(error){
     console.log(error)
   }
