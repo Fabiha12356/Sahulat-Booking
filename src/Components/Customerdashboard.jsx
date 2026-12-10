@@ -2,29 +2,80 @@ import React, { useEffect, useState } from 'react'
 import "./Customerdashboard.css"
 
 import { supabase } from '../SupabaseClient';
+import { useNavigate } from 'react-router-dom';
 
 
 const Customerdashboard = () => {
-let [approvserv , setApproveServ] = useState([])
+  const nav = useNavigate()
 
-useEffect(()=>{
-  async function getApproveServ(params) {
-   try{
-       const { data, error } = await supabase
-  .from("provider_services")
-  .select("*")
-  .eq("status", "approved");
-console.log(data)
-  setApproveServ(data)
-  if(error){
-  console.log(error)
-}
-   }catch(error){
-    console.log(error)
-   }
+
+
+useEffect(() => {
+
+  async function getApproveServ() {
+    try {
+
+      // 1. Fetch approved services
+      const { data, error } = await supabase
+        .from("provider_services")
+        .select("*")
+        .eq("status", "approved");
+
+      if (error) {
+        console.log(error);
+        return;
+      }
+
+      // 2. Get provider IDs
+      const userIds = [...new Set(data.map((item) => item["users-id"]))];
+
+      // 3. Fetch provider names
+      const { data: users, error: userError } = await supabase
+        .from("Users-data")
+        .select("name, user_id")
+        .in("user_id", userIds);
+
+      if (userError) {
+        console.log(userError);
+        return;
+      }
+
+      // 4. Match service with provider name
+      const finalData = data.map((item) => {
+        const provider = users.find(
+          (user) => user.user_id === item["users-id"]
+        );
+
+        return {
+          ...item,
+          providerName: provider?.name || "Unknown Provider"
+        };
+      });
+
+      console.log(finalData);
+      // setApproveServ(finalData);
+      setApproveServ(finalData)
+
+    } catch (error) {
+      console.log(error);
+    }
   }
-  getApproveServ()
-},[])
+
+  getApproveServ();
+
+}, []);
+
+const bookingForm =(item)=>{
+   nav("/booking",
+    {
+    state: {
+      service_id: item.id,
+      provider_id: item["users-id"]
+    }
+  }
+   )
+}
+
 
   return (
     <div className="customer-dashboard min-h-screen bg-[#f0fdf8] flex">
@@ -98,7 +149,7 @@ console.log(data)
 
             <div className="flex items-center gap-3">
               <div className="w-11 h-11 rounded-full bg-[#0f766e] text-white flex items-center justify-center font-bold">
-                F
+                C
               </div>
 
               <div>
@@ -136,98 +187,104 @@ console.log(data)
         </section>
 
         {/* Services */}
-        <section className="mb-10">
+        
+{/* Services */}
+<section className="mb-10">
 
-          <div className="flex justify-between items-center mb-5">
-            <div>
-              <h2 className="text-xl font-bold text-[#142d4e]">
-                Popular Services
-              </h2>
-              <p className="text-sm text-slate-500 mt-1">
-                Explore services for your home.
-              </p>
-            </div>
+  <div className="flex justify-between items-center mb-5">
+    <div>
+      <h2 className="text-xl font-bold text-[#142d4e]">
+        Available Services
+      </h2>
+      <p className="text-sm text-slate-500 mt-1">
+        Explore services from trusted professionals.
+      </p>
+    </div>
+  </div>
 
-            <button className="text-sm font-bold text-[#0f766e]">
-              View All
-            </button>
+  <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
+
+    {approvserv.map((item) => (
+
+      <div
+        key={item.id}
+        className="bg-white p-6 rounded-2xl border border-emerald-100 shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300"
+      >
+
+        {/* Top */}
+        <div className="flex justify-between items-center mb-5">
+
+          <div className="w-12 h-12 rounded-xl bg-emerald-50 text-[#0f766e] flex items-center justify-center text-xl">
+            <i className="fa-solid fa-briefcase"></i>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+          <span className="text-xs font-bold bg-emerald-100 text-emerald-700 px-3 py-2 rounded-full">
+            <i className="fa-solid fa-check-circle mr-1"></i>
+            Approved
+          </span>
 
-            <div className="service-card">
-              <i className="fa-solid fa-bolt"></i>
-              <h3>Electrician</h3>
-            </div>
+        </div>
 
-            <div className="service-card">
-              <i className="fa-solid fa-wrench"></i>
-              <h3>Plumber</h3>
-            </div>
+        {/* Category */}
+        <h3 className="text-xl font-extrabold text-[#142d4e]">
+          {item.category}
+        </h3>
 
-            <div className="service-card">
-              <i className="fa-solid fa-broom"></i>
-              <h3>Cleaning</h3>
-            </div>
+        {/* Provider Name */}
+        <div className="flex items-center gap-2 mt-3 text-sm text-slate-500">
 
-            <div className="service-card">
-              <i className="fa-solid fa-snowflake"></i>
-              <h3>AC Repair</h3>
-            </div>
+          <i className="fa-solid fa-user text-[#0f766e]"></i>
 
-          </div>
-        </section>
+          <span>
+            By <strong className="text-[#142d4e]">
+              {item.providerName}
+            </strong>
+          </span>
 
-        {/* Recent Bookings */}
-        <section>
+        </div>
 
-          <div className="flex justify-between items-center mb-5">
-            <h2 className="text-xl font-bold text-[#142d4e]">
-              Recent Bookings
-            </h2>
+        {/* Description */}
+        <p className="text-sm text-slate-500 mt-4 min-h-12">
+          {item.description}
+        </p>
 
-            <button className="text-sm font-bold text-[#0f766e]">
-              View All
-            </button>
-          </div>
+        {/* Price */}
+        <div className="border-t border-slate-100 mt-5 pt-4">
 
-          <div className="bg-white rounded-2xl border border-slate-100 shadow-sm p-5">
+          <p className="text-xs font-bold text-slate-400">
+            PRICE RANGE
+          </p>
 
-            <div className="flex flex-wrap justify-between items-center gap-4">
+          <h4 className="text-lg font-extrabold text-[#0f766e] mt-1">
+            Rs. {item["min-prise"]} - {item["max-prise"]}
+          </h4>
 
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-xl bg-emerald-50 text-[#0f766e] flex items-center justify-center text-xl">
-                  <i className="fa-solid fa-bolt"></i>
-                </div>
+        </div>
 
-                <div>
-                  <h3 className="font-bold text-[#142d4e]">
-                    Electrician
-                  </h3>
-                  <p className="text-sm text-slate-500">
-                    SH-2026-0001
-                  </p>
-                </div>
-              </div>
+        {/* Book Button */}
+        <button onClick={()=> bookingForm(item)}
+          className="w-full mt-5 bg-[#142d4e] text-white py-3 rounded-xl font-bold hover:bg-[#0f766e] transition"
+        >
+          Book Now
+          <i className="fa-solid fa-arrow-right ml-2"></i>
+        </button>
 
-              <span className="booking-status">Pending</span>
+      </div>
 
-            </div>
+    ))}
 
-            <div className="border-t border-slate-100 mt-5 pt-4 flex flex-wrap gap-4 justify-between text-sm text-slate-500">
-              <span>
-                <i className="fa-regular fa-calendar mr-2"></i>
-                08 Dec 2026
-              </span>
+  </div>
 
-              <span>
-                <i className="fa-regular fa-clock mr-2"></i>
-                Awaiting Confirmation
-              </span>
-            </div>
+  {approvserv.length === 0 && (
+    <p className="text-center text-slate-500 py-10">
+      No approved services available yet.
+    </p>
+  )}
 
-          </div>
-        </section>
+</section>
+
+
+       
 
       </main>
     </div>

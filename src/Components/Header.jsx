@@ -8,6 +8,7 @@ import Providerdashboard from './Providerdashboard';
 import Customerdashboard from './Customerdashboard';
 import AddService from './AddService';
 import Admindashboard from './Pages/Admindashboard';
+import Booking from './Booking';
 
 
 const Header = () => {
@@ -81,6 +82,7 @@ nav("/")
   <Route path='/customerdashboard' element={<Customerdashboard/>}/>
   <Route path='/AddService' element={<AddService/>}/>
   <Route path='/admindashboard' element={<Admindashboard/>}/>
+  <Route path='/booking' element={<Booking/>}/>
 </Routes>
 
 

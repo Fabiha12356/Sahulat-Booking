@@ -1,0 +1,38 @@
+
+.booking-page .booking-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 700;
+  color: #142d4e;
+  margin-bottom: 8px;
+}
+
+.booking-page .booking-input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #dbe5e3;
+  border-radius: 10px;
+  outline: none;
+  color: #142d4e;
+  background: white;
+  transition: 0.2s ease;
+}
+
+.booking-page .booking-input:focus {
+  border-color: #0f766e;
+  box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.1);
+}
+
+.booking-page .booking-input::placeholder {
+  color: #94a3b8;
+}
+
+.booking-page .pending-badge {
+  background: #fef3c7;
+  color: #b45309;
+  padding: 7px 12px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
