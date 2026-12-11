@@ -3,13 +3,21 @@ import "./Booking.css"
 import { supabase } from '../SupabaseClient'
 import { useState } from 'react';
 import { useLocation } from 'react-router-dom';
+import { useEffect } from 'react';
 
 const Booking = () => {
+        const [selectedService, setSelectedService] = useState(null);
+    let [providerinfo , setProviderInfo] = useState()
+
     const location = useLocation()
      const service_id = location.state?.service_id;
   const provider_id = location.state?.provider_id;
+  const wholedta = location.state?.wholedta;
+console.log(service_id)
+console.log(provider_id)
+console.log(wholedta)
+setProviderInfo(wholedta)
 
-    const [selectedService, setSelectedService] = useState(null);
 
     const bookingFormDta = async(event)=>{
     event.preventDefault()
@@ -42,7 +50,7 @@ const Booking = () => {
             "bookingDta" : userInfo.date,
              "customer_id": user.id,
             "service_id": service_id,
-           " provider_id": provider_id,
+           "provider_id": provider_id,
            "status" : "pending"
        }
      )
@@ -65,6 +73,61 @@ const Booking = () => {
 
 
     }
+
+
+      useEffect(()=>{
+    
+    
+            async function getCustomerBooking(params) {
+                const { data: { user }, error } = await supabase.auth.getUser();
+       console.log(error)
+    console.log(user.id)
+
+
+            const { data, error:geterror } = await supabase
+      .from("Booking")
+      .select("*")
+      .eq("customer_id", user.id);
+    console.log(data)
+   setSelectedService(data)
+    
+       if(geterror){
+            console.log(geterror)
+        }else{
+            console.log(data)
+            
+
+        }
+            }
+             // First time services fetch
+      getCustomerBooking();
+    
+      // Realtime subscription
+    //   const channel = supabase
+    //     .channel("Booking-changes")
+    //     .on(
+    //       "postgres_changes",
+    //       {
+    //         event: "*",
+    //         schema: "public",
+    //         table: "provider_services"
+    //       },
+    //       () => {
+    //         getCustomerBooking();
+    //       }
+    //     )
+    //     .subscribe();
+    
+    //   // Cleanup
+    //   return () => {
+    //     supabase.removeChannel(channel);
+    //   };
+     
+        },[])
+
+
+
+
   return (
     <div className="booking-page min-h-screen bg-[#f0fdf8] p-5 md:p-8">
 

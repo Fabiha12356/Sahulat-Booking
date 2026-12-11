@@ -7,7 +7,7 @@ import { useNavigate } from 'react-router-dom';
 
 const Customerdashboard = () => {
   const nav = useNavigate()
-
+let [approvserv , setApproveServ] = useState([])
 
 
 useEffect(() => {
@@ -66,9 +66,16 @@ useEffect(() => {
 }, []);
 
 const bookingForm =(item)=>{
+  console.log("okk")
+    console.log("Selected service:", item);
+  console.log("Service ID:", item.id);
+  console.log(item["users-id"])
+
    nav("/booking",
     {
+
     state: {
+      wholedta : item,
       service_id: item.id,
       provider_id: item["users-id"]
     }
