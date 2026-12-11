@@ -45,6 +45,7 @@ console.log(wholedta)
      .from('Booking')
      .insert(
        {
+         "customer_name" : userInfo.Yourname,
            "description": userInfo.description,
             "address" : userInfo.address,
             "phoneNo" : userInfo.phoneNo,
@@ -52,7 +53,9 @@ console.log(wholedta)
              "customer_id": user.id,
             "service_id": service_id,
            "provider_id": provider_id,
-           "status" : "pending"
+           "status" : "pending",
+             "service_category": wholedta.category,
+              "provider_name": wholedta.providerName
        }
      )
      if(insertError){
@@ -70,6 +73,7 @@ console.log(wholedta)
   icon: "success",
   draggable: true
 });
+window.location.reload()
      }
 
 
@@ -99,25 +103,25 @@ console.log(wholedta)
       getCustomerBooking();
     
       // Realtime subscription
-    //   const channel = supabase
-    //     .channel("Booking-changes")
-    //     .on(
-    //       "postgres_changes",
-    //       {
-    //         event: "*",
-    //         schema: "public",
-    //         table: "provider_services"
-    //       },
-    //       () => {
-    //         getCustomerBooking();
-    //       }
-    //     )
-    //     .subscribe();
+      const channel = supabase
+        .channel("Booking-changes")
+        .on(
+          "postgres_changes",
+          {
+            event: "*",
+            schema: "public",
+            table: "provider_services"
+          },
+          () => {
+            getCustomerBooking();
+          }
+        )
+        .subscribe();
     
-    //   // Cleanup
-    //   return () => {
-    //     supabase.removeChannel(channel);
-    //   };
+      // Cleanup
+      return () => {
+        supabase.removeChannel(channel);
+      };
      
         },[])
 
@@ -166,6 +170,15 @@ console.log(wholedta)
                 placeholder="Enter your complete address"
                 className="booking-input"
                 name='address'
+              />
+            </div>
+            <div>
+              <label className="booking-label">Your Name</label>
+              <input
+                type="text"
+                placeholder="Enter your complete name"
+                className="booking-input"
+                name='Yourname'
               />
             </div>
 
@@ -227,60 +240,6 @@ console.log(wholedta)
           {/* Sample Booking Card */}
           <div className="bg-white rounded-2xl border border-emerald-100 shadow-sm p-6 hover:shadow-lg transition">
 
-            {/* <div className="flex justify-between items-start gap-3 mb-5">
-
-              <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-xl bg-emerald-50 text-[#0f766e] flex items-center justify-center text-xl">
-                  <i className="fa-solid fa-snowflake"></i>
-                </div>
-
-                <div>
-                  <h3 className="font-extrabold text-lg text-[#142d4e]">
-                    AC Repair
-                  </h3>
-                  <p className="text-sm text-slate-500">
-                    By Fabiha Sohail
-                  </p>
-                </div>
-              </div>
-
-              <span className="pending-badge">
-                <i className="fa-solid fa-clock mr-1"></i>
-                Pending
-              </span>
-
-            </div>
-
-            <div className="border-t border-slate-100 pt-4 space-y-3">
-
-              <div className="flex items-center gap-3 text-sm text-slate-600">
-                <i className="fa-solid fa-hashtag text-[#0f766e] w-4"></i>
-                Booking ID: SH-2026-0001
-              </div>
-
-              <div className="flex items-center gap-3 text-sm text-slate-600">
-                <i className="fa-solid fa-calendar text-[#0f766e] w-4"></i>
-                15 December 2026
-              </div>
-
-              <div className="flex items-center gap-3 text-sm text-slate-600">
-                <i className="fa-solid fa-location-dot text-[#0f766e] w-4"></i>
-                Karachi, Pakistan
-              </div>
-
-              <div className="flex items-start gap-3 text-sm text-slate-600">
-                <i className="fa-solid fa-message text-[#0f766e] w-4 mt-1"></i>
-                AC is not cooling properly.
-              </div>
-
-            </div>
-
-            <div className="mt-5 bg-amber-50 border border-amber-100 rounded-xl p-3">
-              <p className="text-sm text-amber-700 font-medium">
-                <i className="fa-solid fa-hourglass-half mr-2"></i>
-                Waiting for provider confirmation.
-              </p>
-            </div> */}
             {/* Dynamic Booking Cards */}
 
 {selectedService.length > 0 ? (
@@ -300,11 +259,11 @@ console.log(wholedta)
 
           <div>
             <h3 className="font-extrabold text-lg text-[#142d4e]">
-              Booking #{item.id}
+            {item.service_category}
             </h3>
 
             <p className="text-sm text-slate-500">
-              Service ID: {item.service_id}
+              Provider: {item.provider_name}
             </p>
           </div>
         </div>

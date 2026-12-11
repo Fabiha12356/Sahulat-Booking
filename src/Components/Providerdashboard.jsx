@@ -1,6 +1,6 @@
 import React from 'react'
 import "./Providerdashboard.css"
-import { useNavigate , useLocation, data} from 'react-router-dom';
+import { useNavigate , useLocation, Link} from 'react-router-dom';
 import { useState,useEffect } from 'react';
 import { supabase } from '../SupabaseClient';
 
@@ -89,10 +89,10 @@ console.log(data)
             Dashboard
           </a>
 
-          <a href="#" className="provider-nav">
+          <Link to="/myjobs" className="provider-nav">
             <i className="fa-solid fa-briefcase w-5"></i>
             My Jobs
-          </a>
+          </Link>
 
           <a href="#" className="provider-nav">
             <i className="fa-solid fa-list-check w-5"></i>
@@ -267,10 +267,10 @@ console.log(data)
             Dashboard
           </a>
 
-          <a href="#" className="provider-nav">
+          <Link to="/myjobs" className="provider-nav">
             <i className="fa-solid fa-briefcase w-5"></i>
             My Jobs
-          </a>
+          </Link>
 
           <a href="#" className="provider-nav">
             <i className="fa-solid fa-list-check w-5"></i>
