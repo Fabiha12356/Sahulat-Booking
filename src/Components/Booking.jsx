@@ -6,17 +6,18 @@ import { useLocation } from 'react-router-dom';
 import { useEffect } from 'react';
 
 const Booking = () => {
-        const [selectedService, setSelectedService] = useState(null);
-    let [providerinfo , setProviderInfo] = useState()
+        const [selectedService, setSelectedService] = useState([]);
 
     const location = useLocation()
      const service_id = location.state?.service_id;
   const provider_id = location.state?.provider_id;
   const wholedta = location.state?.wholedta;
+
+
 console.log(service_id)
 console.log(provider_id)
 console.log(wholedta)
-setProviderInfo(wholedta)
+
 
 
     const bookingFormDta = async(event)=>{
@@ -74,10 +75,7 @@ setProviderInfo(wholedta)
 
     }
 
-
-      useEffect(()=>{
-    
-    
+ useEffect(()=>{
             async function getCustomerBooking(params) {
                 const { data: { user }, error } = await supabase.auth.getUser();
        console.log(error)
@@ -95,8 +93,6 @@ setProviderInfo(wholedta)
             console.log(geterror)
         }else{
             console.log(data)
-            
-
         }
             }
              // First time services fetch
@@ -231,7 +227,7 @@ setProviderInfo(wholedta)
           {/* Sample Booking Card */}
           <div className="bg-white rounded-2xl border border-emerald-100 shadow-sm p-6 hover:shadow-lg transition">
 
-            <div className="flex justify-between items-start gap-3 mb-5">
+            {/* <div className="flex justify-between items-start gap-3 mb-5">
 
               <div className="flex items-center gap-3">
                 <div className="w-12 h-12 rounded-xl bg-emerald-50 text-[#0f766e] flex items-center justify-center text-xl">
@@ -284,7 +280,85 @@ setProviderInfo(wholedta)
                 <i className="fa-solid fa-hourglass-half mr-2"></i>
                 Waiting for provider confirmation.
               </p>
-            </div>
+            </div> */}
+            {/* Dynamic Booking Cards */}
+
+{selectedService.length > 0 ? (
+  selectedService.map((item) => (
+    <div
+      key={item.id}
+      className="bg-white rounded-2xl border
+       border-emerald-100 shadow-sm p-6 hover:shadow-lg transition mb-5"
+    >
+
+      <div className="flex justify-between items-start gap-3 mb-5">
+
+        <div className="flex items-center gap-3">
+          <div className="w-12 h-12 rounded-xl bg-emerald-50 text-[#0f766e] flex items-center justify-center text-xl">
+            <i className="fa-solid fa-calendar-check"></i>
+          </div>
+
+          <div>
+            <h3 className="font-extrabold text-lg text-[#142d4e]">
+              Booking #{item.id}
+            </h3>
+
+            <p className="text-sm text-slate-500">
+              Service ID: {item.service_id}
+            </p>
+          </div>
+        </div>
+
+        <span className="pending-badge">
+          {item.status || "Pending"}
+        </span>
+
+      </div>
+
+      <div className="border-t border-slate-100 pt-4 space-y-3">
+
+        <div className="flex items-center gap-3 text-sm text-slate-600">
+          <i className="fa-solid fa-hashtag text-[#0f766e] w-4"></i>
+          Booking ID: {item.id}
+        </div>
+
+        <div className="flex items-center gap-3 text-sm text-slate-600">
+          <i className="fa-solid fa-calendar text-[#0f766e] w-4"></i>
+          {item.bookingDta}
+        </div>
+
+        <div className="flex items-center gap-3 text-sm text-slate-600">
+          <i className="fa-solid fa-location-dot text-[#0f766e] w-4"></i>
+          {item.address}
+        </div>
+
+        <div className="flex items-center gap-3 text-sm text-slate-600">
+          <i className="fa-solid fa-phone text-[#0f766e] w-4"></i>
+          {item.phoneNo}
+        </div>
+
+        <div className="flex items-start gap-3 text-sm text-slate-600">
+          <i className="fa-solid fa-message text-[#0f766e] w-4 mt-1"></i>
+          {item.description}
+        </div>
+
+      </div>
+
+      <div className="mt-5 bg-amber-50 border border-amber-100 rounded-xl p-3">
+        <p className="text-sm text-amber-700 font-medium">
+          <i className="fa-solid fa-hourglass-half mr-2"></i>
+          Your service request is {item.status || "Pending"}.
+        </p>
+      </div>
+
+    </div>
+  ))
+) : (
+  <p className="text-slate-500 bg-white p-5 rounded-xl">
+    You haven't booked any services yet.
+  </p>
+)
+}
 
           </div>
 
