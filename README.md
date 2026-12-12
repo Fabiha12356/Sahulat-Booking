@@ -6,27 +6,27 @@
 ## 📸 Project Screenshots
 
 ### Login & Signup
-![Authentication](./screenshots/auth.png)
-<img width="1301" height="538" alt="image" src="https://github.com/user-attachments/assets/7ebec0fd-dec5-4b0d-9f89-4f218b140c99" />
+<img width="1362" height="619" alt="image" src="https://github.com/user-attachments/assets/017cefec-8272-4189-a735-1bf2e8b21960" />
+
 
 
 ### Admin Dashboard
-![Admin Dashboard](./screenshots/admin-dashboard.png)
+
 <img width="1347" height="636" alt="image" src="https://github.com/user-attachments/assets/df2c93c4-c965-4b28-94e4-112c8763ca1d" />
 
 
 ### Provider Dashboard
-![Provider Dashboard](./screenshots/provider-dashboard.png)
+
 <img width="1328" height="644" alt="image" src="https://github.com/user-attachments/assets/38e32dac-73d6-4986-9fa4-450c8ca70c73" />
 
 
 ### Customer Dashboard
-![Customer Dashboard](./screenshots/customer-dashboard.png)
+
 <img width="1346" height="546" alt="image" src="https://github.com/user-attachments/assets/5893e6eb-fc94-4888-ae4f-51a345490cd4" />
 
 
 ### Booking Management
-![Booking Management](./screenshots/bookings.png)
+
 <img width="1311" height="630" alt="image" src="https://github.com/user-attachments/assets/219629d4-1779-4448-87d2-77a8062057ae" />
 
 
