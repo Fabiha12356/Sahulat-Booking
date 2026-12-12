@@ -22,7 +22,8 @@
 
 ### Customer Dashboard
 
-<img width="1346" height="546" alt="image" src="https://github.com/user-attachments/assets/5893e6eb-fc94-4888-ae4f-51a345490cd4" />
+<img width="1338" height="538" alt="image" src="https://github.com/user-attachments/assets/815a580a-98d7-49bc-8251-8e53411279ee" />
+
 
 
 ### Booking Management
