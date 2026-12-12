@@ -236,7 +236,7 @@ console.log(data)
 
             <button onClick={AddService} className="bg-[#142d4e] text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-[#0f766e] transition">
               <i className="fa-solid fa-plus mr-2"></i>
-             + Add Service
+              Add Service
             </button>
           </div>
 
