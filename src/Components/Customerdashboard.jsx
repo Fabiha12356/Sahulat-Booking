@@ -141,7 +141,7 @@ const bookingForm =(item)=>{
 
           <div>
             <h1 className="text-2xl md:text-3xl font-extrabold text-[#142d4e]">
-              Welcome Back!
+             Customer Dashboard!
             </h1>
             <p className="text-slate-500 mt-2">
               Find trusted professionals for your everyday needs.
