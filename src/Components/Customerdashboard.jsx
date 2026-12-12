@@ -53,7 +53,6 @@ useEffect(() => {
       });
 
       console.log(finalData);
-      // setApproveServ(finalData);
       setApproveServ(finalData)
 
     } catch (error) {

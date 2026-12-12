@@ -5,11 +5,7 @@ import { useState,useEffect } from 'react';
 
 const Admindashboard = () => {
     const [providerserv, setProviderServ] = useState([]);
-    const providers = [
-    { id: 1, name: "Ali Ahmed", service: "Electrician", email: "ali@gmail.com" },
-    { id: 2, name: "Usman Khan", service: "Plumber", email: "usman@gmail.com" },
-    { id: 3, name: "Ahmed Raza", service: "Carpenter", email: "ahmed@gmail.com" },
-  ];
+  
 
   useEffect(() => {
  try{
@@ -24,10 +20,40 @@ const Admindashboard = () => {
     }else{
         console.log(data)
     }
+          console.log(data);
+          setProviderServ(data)
 
-    setProviderServ(data);
 
-  }getServices();
+
+          const userIds = [...new Set(
+  data.map(item => item["users-id"])
+)];
+
+const { data: users, error: userError } = await supabase
+  .from("Users-data")
+  .select("name, user_id")
+  .in("user_id", userIds);
+
+
+  const finalData = data.map(item => {
+  const provider = users.find(
+    user => user.user_id === item["users-id"]
+  );
+
+  return {
+    ...item,
+    providerName: provider?.name || "Unknown Provider"
+  };
+});
+
+setProviderServ(finalData);
+
+
+}
+
+
+
+getServices();
 
 
 // Realtime subscription
@@ -169,53 +195,7 @@ const updateServiceStatus = async (id, status) => {
         </div>
 
         {/* Providers */}
-        <section className="bg-white rounded-2xl shadow-sm p-5 md:p-6 mb-8">
-
-          <div className="flex justify-between items-center mb-5">
-            <div>
-              <h3 className="text-xl font-bold text-[#142d4e]">
-                Provider Requests
-              </h3>
-              <p className="text-sm text-slate-500">
-                Review new provider registrations
-              </p>
-            </div>
-            <span className="bg-amber-100 text-amber-700 px-3 py-1 rounded-full text-xs font-semibold">
-              Pending
-            </span>
-          </div>
-
-          <div className="overflow-x-auto">
-            <table className="w-full text-left min-w-[550px]">
-              <thead>
-                <tr className="text-slate-500 text-sm border-b">
-                  <th className="py-3">Provider</th>
-                  <th>Service</th>
-                  <th>Email</th>
-                  <th>Action</th>
-                </tr>
-              </thead>
-
-              <tbody>
-                {providers.map((item) => (
-                  <tr key={item.id} className="border-b last:border-0">
-                    <td className="py-4 font-semibold text-[#142d4e]">
-                      {item.name}
-                    </td>
-                    <td className="text-slate-600">{item.service}</td>
-                    <td className="text-slate-500">{item.email}</td>
-                    <td>
-                      <div className="flex gap-2">
-                        <span className="admin-approve">Approve</span>
-                        <span className="admin-reject">Reject</span>
-                      </div>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
+     
 
         {/* Services */}
         <section className="bg-white rounded-2xl shadow-sm p-5 md:p-6">
@@ -241,11 +221,17 @@ const updateServiceStatus = async (id, status) => {
 
                 <div className="flex justify-between items-center mb-4">
                   <span className="text-3xl">🛠️</span>
-                  <span className="bg-amber-100 text-amber-700 text-xs px-3 py-1 rounded-full">
-                    Pending
-                  </span>
+                   <span className={`status-badge ${
+                item.status === "pending"
+                  ? "bg-amber-100 text-amber-700"
+                  : item.status === "approved"
+                  ? "bg-teal-100 text-teal-700"
+                  : "bg-red-100 text-red-700"
+              }`}>
+                {item.status}
+              </span>
                 </div>
-
+                       <h1 className="font-bold text-lg text-[#142d4e]"> Provider: {item.providerName}</h1>
                 <h4 className="font-bold text-lg text-[#142d4e]">
                   {item.category}
                 </h4>
